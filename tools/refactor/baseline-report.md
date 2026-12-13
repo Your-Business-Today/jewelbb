@@ -1,6 +1,6 @@
 # Refactor audit
 
-Generated 2026-11-28 05:25 UTC.
+Generated 2026-12-12 02:10 UTC.
 
 ## Headline
 
@@ -33,6 +33,8 @@ Generated 2026-11-28 05:25 UTC.
 | Markup written by hand where a widget should be | not measured | not measured | — | 50% of widget slots |
 | **Input validation** | | **not measured** | **0** | |
 | Doors that write without checking their input against the columns | not measured | not measured | — | 50% of write doors |
+| **Connector coverage** | | **not measured** | **0** | |
+| Commands the site offers that the connector does not | not measured | not measured | — | 50% of site commands |
 
 Each element scores 100% with no offenders and falls in a straight line to 0% when its offenders, measured against the size of the codebase, reach the figure in the last column. The score is the weighted average of the elements that could be measured; an element that could not be measured lends its weight to the rest. Weights and zero points are set in `tools/refactor/rules.json` under `score.elements`. The offenders behind every reading are in `tools/refactor/audit-output/audit.json` once the audit has run there; git ignores it.
 
@@ -71,6 +73,7 @@ Each element scores 100% with no offenders and falls in a straight line to 0% wh
 | inventory | pages: 34, components: 79, orphanComponents: 11, averagePageLines: 158 |
 | siteDefinition | skipped: no siteDefinition catalogue in rules.json |
 | inputValidation | schemaTables: 11, limitedColumns: 0, writeDoors: 0, unvalidatedDoors: 0, looserLimits: 0 |
+| connectorCoverage | skipped: no file matches connectorCoverage.connectorGlobs in rules.json; a repository with an MCP server names its files there |
 | fileAreas | totalFiles: 550, frontend: 244, tooling: 126, shared: 51, backend: 46, docs: 28, tests: 21, infrastructure: 12, database: 11, api: 9, other: 2 |
 
 ## Against the baseline
@@ -98,6 +101,7 @@ Each element scores 100% with no offenders and falls in a straight line to 0% wh
 | siteDefinition.boxedContentWidgets | None | None | — |
 | inputValidation.unvalidatedDoors | 0 | 0 | held |
 | inputValidation.looserLimits | 0 | 0 | held |
+| connectorCoverage.commandsWithoutConnector | None | None | — |
 
 ## Worst files by length
 
