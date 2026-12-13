@@ -1,6 +1,6 @@
 # Refactor audit
 
-Generated 2026-12-12 02:10 UTC.
+Generated 2026-12-13 07:53 UTC.
 
 ## Headline
 
@@ -35,6 +35,7 @@ Generated 2026-12-12 02:10 UTC.
 | Doors that write without checking their input against the columns | not measured | not measured | — | 50% of write doors |
 | **Connector coverage** | | **not measured** | **0** | |
 | Commands the site offers that the connector does not | not measured | not measured | — | 50% of site commands |
+| Commands the connector offers that the site does not | not measured | not measured | — | 50% of connector commands |
 
 Each element scores 100% with no offenders and falls in a straight line to 0% when its offenders, measured against the size of the codebase, reach the figure in the last column. The score is the weighted average of the elements that could be measured; an element that could not be measured lends its weight to the rest. Weights and zero points are set in `tools/refactor/rules.json` under `score.elements`. The offenders behind every reading are in `tools/refactor/audit-output/audit.json` once the audit has run there; git ignores it.
 
@@ -43,16 +44,16 @@ Each element scores 100% with no offenders and falls in a straight line to 0% wh
 | Area | Files | Of which audited source | Source lines |
 | --- | --- | --- | --- |
 | frontend | 244 | 123 | 11,011 |
-| tooling | 126 | 0 | 0 |
+| tooling | 130 | 0 | 0 |
 | shared | 51 | 49 | 2,518 |
 | backend | 46 | 46 | 2,977 |
 | docs | 28 | 0 | 0 |
-| tests | 21 | 0 | 0 |
+| tests | 22 | 0 | 0 |
 | infrastructure | 12 | 0 | 0 |
 | database | 11 | 0 | 0 |
 | api | 9 | 9 | 344 |
 | other | 2 | 0 | 0 |
-| **whole repository** | **550** | **227** | **16,850** |
+| **whole repository** | **555** | **227** | **16,850** |
 
 ## Summary
 
@@ -74,7 +75,8 @@ Each element scores 100% with no offenders and falls in a straight line to 0% wh
 | siteDefinition | skipped: no siteDefinition catalogue in rules.json |
 | inputValidation | schemaTables: 11, limitedColumns: 0, writeDoors: 0, unvalidatedDoors: 0, looserLimits: 0 |
 | connectorCoverage | skipped: no file matches connectorCoverage.connectorGlobs in rules.json; a repository with an MCP server names its files there |
-| fileAreas | totalFiles: 550, frontend: 244, tooling: 126, shared: 51, backend: 46, docs: 28, tests: 21, infrastructure: 12, database: 11, api: 9, other: 2 |
+| siteCoverage | skipped: no file matches connectorCoverage.connectorGlobs in rules.json; a repository with an MCP server names its files there |
+| fileAreas | totalFiles: 555, frontend: 244, tooling: 130, shared: 51, backend: 46, docs: 28, tests: 22, infrastructure: 12, database: 11, api: 9, other: 2 |
 
 ## Against the baseline
 
@@ -102,6 +104,7 @@ Each element scores 100% with no offenders and falls in a straight line to 0% wh
 | inputValidation.unvalidatedDoors | 0 | 0 | held |
 | inputValidation.looserLimits | 0 | 0 | held |
 | connectorCoverage.commandsWithoutConnector | None | None | — |
+| siteCoverage.commandsWithoutSite | None | None | — |
 
 ## Worst files by length
 
