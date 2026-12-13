@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T02:10:18+00:00",
-  "kitVersion": "1.62.0",
+  "generatedAt": "2026-12-13T07:53:50+00:00",
+  "kitVersion": "1.66.0",
   "score": {
     "overall": 81.3,
     "groups": [
@@ -259,6 +259,17 @@
         "isMeasured": false,
         "offenders": null,
         "score": null
+      },
+      {
+        "key": "commandsWithoutSite",
+        "label": "Commands the connector offers that the site does not",
+        "group": "Connector coverage",
+        "weight": 8,
+        "zeroAt": 0.5,
+        "unit": "connector commands",
+        "isMeasured": false,
+        "offenders": null,
+        "score": null
       }
     ]
   },
@@ -351,14 +362,17 @@
     "connectorCoverage": {
       "skipped": "no file matches connectorCoverage.connectorGlobs in rules.json; a repository with an MCP server names its files there"
     },
+    "siteCoverage": {
+      "skipped": "no file matches connectorCoverage.connectorGlobs in rules.json; a repository with an MCP server names its files there"
+    },
     "fileAreas": {
-      "totalFiles": 550,
+      "totalFiles": 555,
       "frontend": 244,
-      "tooling": 126,
+      "tooling": 130,
       "shared": 51,
       "backend": 46,
       "docs": 28,
-      "tests": 21,
+      "tests": 22,
       "infrastructure": 12,
       "database": 11,
       "api": 9,
@@ -2688,16 +2702,25 @@
         "withoutConnector": []
       }
     },
+    "siteCoverage": {
+      "name": "siteCoverage",
+      "summary": {
+        "skipped": "no file matches connectorCoverage.connectorGlobs in rules.json; a repository with an MCP server names its files there"
+      },
+      "offenders": {
+        "withoutSite": []
+      }
+    },
     "fileAreas": {
       "name": "fileAreas",
       "summary": {
-        "totalFiles": 550,
+        "totalFiles": 555,
         "frontend": 244,
-        "tooling": 126,
+        "tooling": 130,
         "shared": 51,
         "backend": 46,
         "docs": 28,
-        "tests": 21,
+        "tests": 22,
         "infrastructure": 12,
         "database": 11,
         "api": 9,
@@ -2712,7 +2735,7 @@
         },
         {
           "area": "tooling",
-          "files": 126,
+          "files": 130,
           "sourceFiles": 0,
           "sourceLines": 0
         },
@@ -2736,7 +2759,7 @@
         },
         {
           "area": "tests",
-          "files": 21,
+          "files": 22,
           "sourceFiles": 0,
           "sourceLines": 0
         },
