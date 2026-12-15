@@ -1,6 +1,5 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
-	import ContactForm from '$lib/components/ContactForm.svelte';
 	import TestimonialCard from '$lib/components/TestimonialCard.svelte';
 	import CalculatorLink from '$lib/components/calculator/CalculatorLink.svelte';
 	import { site } from '$lib/data/site';
@@ -47,8 +46,8 @@
 <section class="section section--tint">
 	<div class="container contact-grid">
 		<div class="card contact-form-card">
-			<h2>{t.form_title}</h2>
-			<ContactForm />
+			<h2>We are no longer taking enquiries</h2>
+			<p>Jewel Bespoke Build has closed and is not taking on new work, so this form has been switched off.</p>
 		</div>
 
 		<aside class="contact-aside">

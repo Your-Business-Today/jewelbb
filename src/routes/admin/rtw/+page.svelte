@@ -28,13 +28,11 @@
 
 <div class="head">
 	<h1>RTW checks</h1>
-	<a class="btn btn--outline" href="/rtw" target="_blank" rel="noopener">Open the portal ↗</a>
 </div>
 
 <p class="intro">
-	Every check completed at <code>/rtw</code> is logged here automatically (one row per engaging
-	company, matching the group register). The group register remains the master record — checkers
-	still paste their rows into it.
+	The right to work checks made at <code>/rtw</code> before it closed on 15 Dec 2026, one row per
+	engaging company. They are kept here until the liquidator has a copy.
 </p>
 
 {#if !data.configured}
@@ -46,7 +44,7 @@
 		<br /><code class="warn__detail">{data.dbError}</code>
 	</p>
 {:else if data.total === 0}
-	<p>No submissions yet. They'll appear here as soon as someone completes a check at <code>/rtw</code>.</p>
+	<p>No checks were logged.</p>
 {:else}
 	<p class="count">
 		{data.total} row{data.total === 1 ? '' : 's'} · page {data.page} of {data.totalPages}
