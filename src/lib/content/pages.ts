@@ -246,7 +246,6 @@ export const contentPages: ContentPage[] = [
 				'Contact Jewel Bespoke Build Ltd',
 				"Whether you're interested in a custom home extension, full refurbishment, or unique home design, our team is ready to help."
 			),
-			{ key: 'form_title', label: 'Form heading', default: 'Request a free quote' },
 			{ key: 'details_title', label: 'Contact details heading', default: 'Contact details' }
 		]
 	},
