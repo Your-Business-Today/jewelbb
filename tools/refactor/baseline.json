@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T08:03:02+00:00",
-  "kitVersion": "1.67.0",
+  "generatedAt": "2026-12-17T00:26:43+00:00",
+  "kitVersion": "1.71.3",
   "score": {
     "overall": 80.4,
     "groups": [
@@ -31,6 +31,11 @@
       },
       {
         "group": "Connector coverage",
+        "score": null,
+        "weight": 0
+      },
+      {
+        "group": "Story",
         "score": null,
         "weight": 0
       }
@@ -270,6 +275,17 @@
         "isMeasured": false,
         "offenders": null,
         "score": null
+      },
+      {
+        "key": "storyFindings",
+        "label": "Places the code does not read as its story",
+        "group": "Story",
+        "weight": 40,
+        "zeroAt": 5,
+        "unit": "thousand lines read",
+        "isMeasured": false,
+        "offenders": null,
+        "score": null
       }
     ]
   },
@@ -364,6 +380,9 @@
     },
     "siteCoverage": {
       "skipped": "no file matches connectorCoverage.connectorGlobs in rules.json; a repository with an MCP server names its files there"
+    },
+    "story": {
+      "skipped": "no readability reading yet: say \"Run the readability test\" to take one"
     },
     "fileAreas": {
       "totalFiles": 524,
@@ -2705,6 +2724,13 @@
         "unvalidated": [],
         "looserLimits": []
       }
+    },
+    "story": {
+      "name": "story",
+      "summary": {
+        "skipped": "no readability reading yet: say \"Run the readability test\" to take one"
+      },
+      "offenders": []
     },
     "duplication": {
       "name": "duplication",
