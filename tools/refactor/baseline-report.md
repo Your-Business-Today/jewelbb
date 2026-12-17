@@ -1,34 +1,38 @@
-# Refactor audit
+# Refactor audit — baseline v3, after round 2
 
-Generated 2026-12-17 00:26 UTC.
+Generated 2026-12-17 from `refactor/round-2`, replacing the v2 baseline (as last re-read by the code quality check on 17 Dec 2026).
+
+Designs: no design index (`docs/design/widgets.json`) exists and no catalogue is set in `rules.json`, so the brand and widget checks are *not set up*; the site was never checked against the brand or the widgets against their sheets. They are run by `widget-design` (*"Check the site against the brand"*, *"Check the widgets against their designs"*); a round reports them and does not run them.
+
+Kit: on v1.71.3, the latest released (`tools/refactor/bring_kit_up_to_date.sh`), so nothing was carried. Duplication was measured this round.
 
 ## Headline
 
-**Code quality score 80.4%.** **36 of 198 source files are over the 100-line limit (18.2%)**; the worst file is 447 lines.
+**Code quality score 80.4% → 83.5%.** **31 of 231 source files are over the 100-line limit (13.4%)**, down from 36 of 198; the worst file is 333 lines (`src/lib/content/pages.ts`), down from 447.
 
 ## Code quality score
 
 | Element | Reading | Score | Weight | 0% at |
 | --- | --- | --- | --- | --- |
-| **Standard baseline checks** | | **74.5%** | **60** | |
-| Files over the line limit | 36 in 198 files | 63.6% | 10 | 50% of files |
-| Worst file, in limits over | 3.47 | 61.4% | 5 | 9 |
-| Functions over the line limit | 8 in 229 functions | 86.0% | 8 | 25% of functions |
-| Else blocks | 5 in 379 branches | 97.4% | 5 | 50% of branches |
-| Duplication % | 1.43 | 92.8% | 8 | 20 |
-| Explanatory comment lines | 108 in 15.66 thousand lines | 86.2% | 4 | 50 per thousand lines |
-| Inline magic values | 218 in 15.66 thousand lines | 30.4% | 4 | 20 per thousand lines |
-| Orphan components and functions | 11 in 297 components and functions | 63.0% | 4 | 10% of components and functions |
-| Long member chain lines | 93 in 15.66 thousand lines | 80.2% | 4 | 30 per thousand lines |
-| Deeply indented lines | 273 in 15.66 thousand lines | 41.9% | 4 | 30 per thousand lines |
-| Overlong function names | 0 in 229 functions | 100.0% | 4 | 10% of functions |
+| **Standard baseline checks** | | **79.1%** | **60** | |
+| Files over the line limit | 31 in 231 files | 73.2% | 10 | 50% of files |
+| Worst file, in limits over | 2.33 | 74.1% | 5 | 9 |
+| Functions over the line limit | 8 in 230 functions | 86.1% | 8 | 25% of functions |
+| Else blocks | 5 in 380 branches | 97.4% | 5 | 50% of branches |
+| Duplication % | 1.26 | 93.7% | 8 | 20 |
+| Explanatory comment lines | 108 in 16.11 thousand lines | 86.6% | 4 | 50 per thousand lines |
+| Inline magic values | 218 in 16.11 thousand lines | 32.3% | 4 | 20 per thousand lines |
+| Orphan components and functions | 11 in 330 components and functions | 66.7% | 4 | 10% of components and functions |
+| Long member chain lines | 87 in 16.11 thousand lines | 82.0% | 4 | 30 per thousand lines |
+| Deeply indented lines | 185 in 16.11 thousand lines | 61.7% | 4 | 30 per thousand lines |
+| Overlong function names | 0 in 230 functions | 100.0% | 4 | 10% of functions |
 | **Design pattern file count** | | **100.0%** | **10** | |
 | Files the patterns predict but are missing | 0 in 65 predicted files | 100.0% | 10 | 50% of predicted files |
 | Entities outside their expected file count | not measured | not measured | — | 50% of entities |
 | **Prose** | | **88.6%** | **20** | |
-| Conditions with calls tangled inside calls | 3 in 379 branches | 96.8% | 8 | 25% of branches |
-| Conditions compared to a raw literal | 32 in 379 branches | 66.2% | 6 | 25% of branches |
-| Accessor names that want to be a property | 0 in 229 functions | 100.0% | 6 | 10% of functions |
+| Conditions with calls tangled inside calls | 3 in 380 branches | 96.8% | 8 | 25% of branches |
+| Conditions compared to a raw literal | 32 in 380 branches | 66.3% | 6 | 25% of branches |
+| Accessor names that want to be a property | 0 in 230 functions | 100.0% | 6 | 10% of functions |
 | **Widget adoption** | | **not measured** | **0** | |
 | Markup written by hand where a widget should be | not measured | not measured | — | 50% of widget slots |
 | **Input validation** | | **not measured** | **0** | |
@@ -39,90 +43,66 @@ Generated 2026-12-17 00:26 UTC.
 | **Story** | | **not measured** | **0** | |
 | Places the code does not read as its story | not measured | not measured | — | 5 per thousand lines read |
 
-Each element scores 100% with no offenders and falls in a straight line to 0% when its offenders, measured against the size of the codebase, reach the figure in the last column. The score is the weighted average of the elements that could be measured; an element that could not be measured lends its weight to the rest. Weights and zero points are set in `tools/refactor/rules.json` under `score.elements`. The offenders behind every reading are in `tools/refactor/audit-output/audit.json` once the audit has run there; git ignores it.
-
-## The repository by area
-
-| Area | Files | Of which audited source | Source lines |
-| --- | --- | --- | --- |
-| frontend | 226 | 111 | 10,545 |
-| tooling | 133 | 0 | 0 |
-| backend | 45 | 45 | 2,885 |
-| shared | 37 | 35 | 2,041 |
-| docs | 27 | 0 | 0 |
-| tests | 24 | 0 | 0 |
-| infrastructure | 12 | 0 | 0 |
-| database | 11 | 0 | 0 |
-| api | 7 | 7 | 185 |
-| other | 2 | 0 | 0 |
-| **whole repository** | **524** | **198** | **15,656** |
-
 ## Summary
 
 | Check | Key figures |
 | --- | --- |
-| fileLength | limit: 100, filesOverLimit: 36, totalFiles: 198, totalLines: 15656, worstFileLines: 447, worstFileTimesOverLimit: 3.47 |
-| functionShape | limit: 30, functionsOverLimit: 8, totalFunctions: 229, elseBlocks: 5, ifBlocks: 379, measurementIsHeuristic: True |
+| fileLength | limit: 100, filesOverLimit: 31, totalFiles: 231, totalLines: 16106, worstFileLines: 333, worstFileTimesOverLimit: 2.33 |
+| functionShape | limit: 30, functionsOverLimit: 8, totalFunctions: 230, elseBlocks: 5, ifBlocks: 380, measurementIsHeuristic: True |
 | functionNames | overlongFunctionNames: 0, maxWords: 5, maxLength: 40 |
 | accessorNames | gluedAccessorNames: 0, measurementIsHeuristic: True |
-| duplication | clones: 21, duplicatedLines: 336, totalLines: 23431, duplicatedPercentage: 1.43 |
-| naming | bannedAbbreviationHits: 150, unprefixedBooleans: 36 |
+| duplication | clones: 19, duplicatedLines: 301, totalLines: 23833, duplicatedPercentage: 1.26 |
+| naming | bannedAbbreviationHits: 152, unprefixedBooleans: 36 |
 | comments | explanatoryCommentLines: 108, filesWithComments: 45, taskMarkers: 0 |
 | magicValues | inlineHexColours: 216, inlineStyleAttributes: 2, repeatedStringLiterals: 0 |
-| prose | longMemberChainLines: 93, deeplyIndentedLines: 273, overlongLines: 96, measurementIsHeuristic: True |
+| prose | longMemberChainLines: 87, deeplyIndentedLines: 185, overlongLines: 96, measurementIsHeuristic: True |
 | conditions | tangledConditionLines: 3, literalComparisonLines: 32, measurementIsHeuristic: True |
-| orphans | orphanFunctions: 0, functionsExamined: 229 |
-| designPatterns | roleFamilies: 7, predictedFiles: 65, predictedFilesMissing: 0, entities: 0, entitiesOutOfRange: 0, entitiesAccepted: 0, measurementIsHeuristic: True |
-| inventory | pages: 33, components: 68, orphanComponents: 11, averagePageLines: 161 |
+| orphans | orphanFunctions: 0, functionsExamined: 230 |
+| designPatterns | roleFamilies: 9, predictedFiles: 65, predictedFilesMissing: 0, entities: 0, entitiesOutOfRange: 0, entitiesAccepted: 0, measurementIsHeuristic: True |
+| inventory | pages: 33, components: 100, orphanComponents: 11, averagePageLines: 117 |
 | siteDefinition | skipped: no siteDefinition catalogue in rules.json |
 | inputValidation | schemaTables: 11, limitedColumns: 0, writeDoors: 0, unvalidatedDoors: 0, looserLimits: 0 |
 | connectorCoverage | skipped: no file matches connectorCoverage.connectorGlobs in rules.json; a repository with an MCP server names its files there |
 | siteCoverage | skipped: no file matches connectorCoverage.connectorGlobs in rules.json; a repository with an MCP server names its files there |
 | story | skipped: no readability reading yet: say "Run the readability test" to take one |
-| fileAreas | totalFiles: 524, frontend: 226, tooling: 133, backend: 45, shared: 37, docs: 27, tests: 24, infrastructure: 12, database: 11, api: 7, other: 2 |
+| fileAreas | totalFiles: 563, frontend: 258, tooling: 137, backend: 45, shared: 38, docs: 28, tests: 25, infrastructure: 12, database: 11, api: 7, other: 2 |
 
-## Against the baseline
+## Round 2 — the five longest admin views
 
-| Ratcheted figure | Baseline | Now | Verdict |
+The round took the plan's first five steps, all Pass 2 component breakouts, in order. The site goes offline on 15 January 2027, so the round was kept to those five. Each new component carries its own markup, the scoped styles its markup uses (unused selectors pruned) and the functions only it calls; behaviour is unchanged, `npm run check` had no errors after each step and `npm run build` passed at the end.
+
+- **`src/routes/admin/+page.svelte` 447 → 74**: the database warning, the enquiries card with its inbox state line, the recent enquiries (taking `when`) and the content tiles became components in `src/lib/components/admin/dashboard/`. The tiles' definitions moved to `src/lib/admin/dashboardSections.ts` as a table with the count each reads, so no function carries the 64-line list.
+- **`src/routes/admin/projects/[id]/+page.svelte` 383 → 77**: the editor form with its text, listing and visibility fields, the gallery with each photo, the upload form and the remove form, and the delete form became components in `src/lib/components/admin/projects/`.
+- **`src/routes/admin/brochure/[id]/+page.svelte` 378 → 37**: the heading with its rename form and status actions, the page adders, the page list with each page (taking `pageTitle`) and its row actions, and the delete form became components in `src/lib/components/admin/brochure/`.
+- **`src/routes/admin/brochure/+page.svelte` 310 → 85**: the setup notice, the create form, and each brochure row (taking `fmtDate`) with its actions became components; the `showCreate` toggle stays on the page, which owns the button.
+- **`src/routes/admin/content/[page]/+page.svelte` 300 → 64**: the notices, the editor form with the field values and their re-sync on save or navigation (the state only the form touches), each field with its heading (taking `changed` and `rows`), and the reset form became components in `src/lib/components/admin/content/`.
+- **Put back**: none.
+- **Held**: functions over the limit 8, else blocks 5, explanatory comment lines 108, inline hex colours 216, orphan components 11, tangled conditions 3, literal comparisons 32; long member chains 93 → 87 and deeply indented lines 273 → 185 fell.
+- **Division signature**: source files 198 → 231 as five views became 33 components and one module; duplication 1.43% → 1.26% fell rather than rose, though the form-field styles each fields component carries (`label`, `input`) repeat the page's own, as the testimonial fields from round 1 already do.
+
+## The journey so far
+
+| Figure | v1 | v2 | v3 |
 | --- | --- | --- | --- |
-| code quality score | 80.4% | 80.4% | — |
-| fileLength.filesOverLimit | 36 | 36 | held |
-| fileLength.worstFileLines | 447 | 447 | held |
-| functionShape.functionsOverLimit | 8 | 8 | held |
-| functionShape.elseBlocks | 5 | 5 | held |
-| duplication.duplicatedPercentage | 1.43 | 1.43 | held |
-| comments.explanatoryCommentLines | 108 | 108 | held |
-| magicValues.inlineHexColours | 216 | 216 | held |
-| inventory.orphanComponents | 11 | 11 | held |
-| orphans.orphanFunctions | 0 | 0 | held |
-| prose.longMemberChainLines | 93 | 93 | held |
-| prose.deeplyIndentedLines | 273 | 273 | held |
-| functionNames.overlongFunctionNames | 0 | 0 | held |
-| accessorNames.gluedAccessorNames | 0 | 0 | held |
-| conditions.tangledConditionLines | 3 | 3 | held |
-| conditions.literalComparisonLines | 32 | 32 | held |
-| designPatterns.predictedFilesMissing | 0 | 0 | held |
-| siteDefinition.handRolledElements | None | None | — |
-| siteDefinition.boxedContentWidgets | None | None | — |
-| inputValidation.unvalidatedDoors | 0 | 0 | held |
-| inputValidation.looserLimits | 0 | 0 | held |
-| connectorCoverage.commandsWithoutConnector | None | None | — |
-| siteCoverage.commandsWithoutSite | None | None | — |
+| Code quality score | 71.6% | 81.2% | **83.5%** |
+| Worst file | 1,048 | 447 | **333** |
+| Average page length | 256 | 158 | **117** |
+| Duplication % | 1.27 | 1.36 † | **1.26** |
+| Else blocks | 10 | 6 | **5** |
+| Functions over the limit | 11 | 11 | **8** |
+| Files over the limit | 42 of 156 | 37 of 226 | **31** of 231 |
+
+v2 is the round-1 baseline; the v2 → v3 column starts from the code quality check's reading of 17 Dec 2026 (80.4%, 36 of 198 files), which re-measured the repository under kit 1.71.3.
 
 ## Worst files by length
 
 | File | Lines |
 | --- | --- |
-| src/routes/admin/+page.svelte | 447 |
-| src/routes/admin/projects/[id]/+page.svelte | 383 |
-| src/routes/admin/brochure/[id]/+page.svelte | 378 |
 | src/lib/content/pages.ts | 333 |
 | src/lib/brochure/defaults.ts | 321 |
-| src/routes/admin/brochure/+page.svelte | 310 |
 | src/lib/brochure/templates.ts | 303 |
 | src/lib/server/db.ts | 301 |
 | src/lib/server/brochures.ts | 300 |
-| src/routes/admin/content/[page]/+page.svelte | 300 |
 | src/routes/admin/badges/+page.svelte | 298 |
 | src/routes/admin/slideshow/+page.svelte | 288 |
 | src/lib/data/projects.ts | 269 |
@@ -134,4 +114,12 @@ Each element scores 100% with no offenders and falls in a straight line to 0% wh
 | src/routes/about/+page.svelte | 195 |
 | src/routes/admin/staff/[id]/+page.svelte | 195 |
 
-Full detail, including every offender list, is in `audit.json`.
+## Next round, named
+
+1. Break `src/routes/admin/badges/+page.svelte` (298 lines) into components.
+2. Break `src/routes/admin/slideshow/+page.svelte` (288 lines) into components.
+3. Break `src/routes/+page.svelte` (247 lines) into components.
+4. Break `src/routes/admin/rtw/+page.svelte` (247 lines) into components.
+5. Break `src/lib/components/admin/ImagePicker.svelte` (243 lines) into components.
+
+The worst file is now `src/lib/content/pages.ts` (333 lines), the page text definitions, which Pass 4 divides once the views are done.
