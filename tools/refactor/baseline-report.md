@@ -1,6 +1,6 @@
 # Refactor audit
 
-Generated 2026-12-16 08:03 UTC.
+Generated 2026-12-17 00:26 UTC.
 
 ## Headline
 
@@ -36,6 +36,8 @@ Generated 2026-12-16 08:03 UTC.
 | **Connector coverage** | | **not measured** | **0** | |
 | Commands the site offers that the connector does not | not measured | not measured | — | 50% of site commands |
 | Commands the connector offers that the site does not | not measured | not measured | — | 50% of connector commands |
+| **Story** | | **not measured** | **0** | |
+| Places the code does not read as its story | not measured | not measured | — | 5 per thousand lines read |
 
 Each element scores 100% with no offenders and falls in a straight line to 0% when its offenders, measured against the size of the codebase, reach the figure in the last column. The score is the weighted average of the elements that could be measured; an element that could not be measured lends its weight to the rest. Weights and zero points are set in `tools/refactor/rules.json` under `score.elements`. The offenders behind every reading are in `tools/refactor/audit-output/audit.json` once the audit has run there; git ignores it.
 
@@ -76,28 +78,29 @@ Each element scores 100% with no offenders and falls in a straight line to 0% wh
 | inputValidation | schemaTables: 11, limitedColumns: 0, writeDoors: 0, unvalidatedDoors: 0, looserLimits: 0 |
 | connectorCoverage | skipped: no file matches connectorCoverage.connectorGlobs in rules.json; a repository with an MCP server names its files there |
 | siteCoverage | skipped: no file matches connectorCoverage.connectorGlobs in rules.json; a repository with an MCP server names its files there |
+| story | skipped: no readability reading yet: say "Run the readability test" to take one |
 | fileAreas | totalFiles: 524, frontend: 226, tooling: 133, backend: 45, shared: 37, docs: 27, tests: 24, infrastructure: 12, database: 11, api: 7, other: 2 |
 
 ## Against the baseline
 
 | Ratcheted figure | Baseline | Now | Verdict |
 | --- | --- | --- | --- |
-| code quality score | 81.3% | 80.4% | — |
-| fileLength.filesOverLimit | 37 | 36 | better |
+| code quality score | 80.4% | 80.4% | — |
+| fileLength.filesOverLimit | 36 | 36 | held |
 | fileLength.worstFileLines | 447 | 447 | held |
-| functionShape.functionsOverLimit | 11 | 8 | better |
-| functionShape.elseBlocks | 6 | 5 | better |
-| duplication.duplicatedPercentage | 1.35 | 1.43 | worse |
-| comments.explanatoryCommentLines | 115 | 108 | better |
-| magicValues.inlineHexColours | 222 | 216 | better |
+| functionShape.functionsOverLimit | 8 | 8 | held |
+| functionShape.elseBlocks | 5 | 5 | held |
+| duplication.duplicatedPercentage | 1.43 | 1.43 | held |
+| comments.explanatoryCommentLines | 108 | 108 | held |
+| magicValues.inlineHexColours | 216 | 216 | held |
 | inventory.orphanComponents | 11 | 11 | held |
 | orphans.orphanFunctions | 0 | 0 | held |
-| prose.longMemberChainLines | 94 | 93 | better |
+| prose.longMemberChainLines | 93 | 93 | held |
 | prose.deeplyIndentedLines | 273 | 273 | held |
 | functionNames.overlongFunctionNames | 0 | 0 | held |
 | accessorNames.gluedAccessorNames | 0 | 0 | held |
 | conditions.tangledConditionLines | 3 | 3 | held |
-| conditions.literalComparisonLines | 35 | 32 | better |
+| conditions.literalComparisonLines | 32 | 32 | held |
 | designPatterns.predictedFilesMissing | 0 | 0 | held |
 | siteDefinition.handRolledElements | None | None | — |
 | siteDefinition.boxedContentWidgets | None | None | — |
