@@ -1,14 +1,10 @@
-# Refactor audit — baseline v3, after round 2
+# Refactor audit
 
-Generated 2026-12-17 from `refactor/round-2`, replacing the v2 baseline (as last re-read by the code quality check on 17 Dec 2026).
-
-Designs: no design index (`docs/design/widgets.json`) exists and no catalogue is set in `rules.json`, so the brand and widget checks are *not set up*; the site was never checked against the brand or the widgets against their sheets. They are run by `widget-design` (*"Check the site against the brand"*, *"Check the widgets against their designs"*); a round reports them and does not run them.
-
-Kit: on v1.71.3, the latest released (`tools/refactor/bring_kit_up_to_date.sh`), so nothing was carried. Duplication was measured this round.
+Generated 2026-12-21 01:53 UTC.
 
 ## Headline
 
-**Code quality score 80.4% → 83.5%.** **31 of 231 source files are over the 100-line limit (13.4%)**, down from 36 of 198; the worst file is 333 lines (`src/lib/content/pages.ts`), down from 447.
+**Code quality score 83.5%.** **31 of 231 source files are over the 100-line limit (13.4%)**; the worst file is 333 lines.
 
 ## Code quality score
 
@@ -43,6 +39,24 @@ Kit: on v1.71.3, the latest released (`tools/refactor/bring_kit_up_to_date.sh`),
 | **Story** | | **not measured** | **0** | |
 | Places the code does not read as its story | not measured | not measured | — | 5 per thousand lines read |
 
+Each element scores 100% with no offenders and falls in a straight line to 0% when its offenders, measured against the size of the codebase, reach the figure in the last column. The score is the weighted average of the elements that could be measured; an element that could not be measured lends its weight to the rest. Weights and zero points are set in `tools/refactor/rules.json` under `score.elements`. The offenders behind every reading are in `tools/refactor/audit-output/audit.json` once the audit has run there; git ignores it.
+
+## The repository by area
+
+| Area | Files | Of which audited source | Source lines |
+| --- | --- | --- | --- |
+| frontend | 258 | 143 | 10,903 |
+| tooling | 137 | 0 | 0 |
+| backend | 45 | 45 | 2,885 |
+| shared | 38 | 36 | 2,133 |
+| docs | 28 | 0 | 0 |
+| tests | 25 | 0 | 0 |
+| infrastructure | 12 | 0 | 0 |
+| database | 11 | 0 | 0 |
+| api | 7 | 7 | 185 |
+| other | 2 | 0 | 0 |
+| **whole repository** | **563** | **231** | **16,106** |
+
 ## Summary
 
 | Check | Key figures |
@@ -61,38 +75,39 @@ Kit: on v1.71.3, the latest released (`tools/refactor/bring_kit_up_to_date.sh`),
 | designPatterns | roleFamilies: 9, predictedFiles: 65, predictedFilesMissing: 0, entities: 0, entitiesOutOfRange: 0, entitiesAccepted: 0, measurementIsHeuristic: True |
 | inventory | pages: 33, components: 100, orphanComponents: 11, averagePageLines: 117 |
 | siteDefinition | skipped: no siteDefinition catalogue in rules.json |
-| inputValidation | schemaTables: 11, limitedColumns: 0, writeDoors: 0, unvalidatedDoors: 0, looserLimits: 0 |
+| inputValidation | schemaTables: 11, limitedColumns: 1, writeDoors: 0, unvalidatedDoors: 0, looserLimits: 0 |
 | connectorCoverage | skipped: no file matches connectorCoverage.connectorGlobs in rules.json; a repository with an MCP server names its files there |
 | siteCoverage | skipped: no file matches connectorCoverage.connectorGlobs in rules.json; a repository with an MCP server names its files there |
 | story | skipped: no readability reading yet: say "Run the readability test" to take one |
 | fileAreas | totalFiles: 563, frontend: 258, tooling: 137, backend: 45, shared: 38, docs: 28, tests: 25, infrastructure: 12, database: 11, api: 7, other: 2 |
 
-## Round 2 — the five longest admin views
+## Against the baseline
 
-The round took the plan's first five steps, all Pass 2 component breakouts, in order. The site goes offline on 15 January 2027, so the round was kept to those five. Each new component carries its own markup, the scoped styles its markup uses (unused selectors pruned) and the functions only it calls; behaviour is unchanged, `npm run check` had no errors after each step and `npm run build` passed at the end.
-
-- **`src/routes/admin/+page.svelte` 447 → 74**: the database warning, the enquiries card with its inbox state line, the recent enquiries (taking `when`) and the content tiles became components in `src/lib/components/admin/dashboard/`. The tiles' definitions moved to `src/lib/admin/dashboardSections.ts` as a table with the count each reads, so no function carries the 64-line list.
-- **`src/routes/admin/projects/[id]/+page.svelte` 383 → 77**: the editor form with its text, listing and visibility fields, the gallery with each photo, the upload form and the remove form, and the delete form became components in `src/lib/components/admin/projects/`.
-- **`src/routes/admin/brochure/[id]/+page.svelte` 378 → 37**: the heading with its rename form and status actions, the page adders, the page list with each page (taking `pageTitle`) and its row actions, and the delete form became components in `src/lib/components/admin/brochure/`.
-- **`src/routes/admin/brochure/+page.svelte` 310 → 85**: the setup notice, the create form, and each brochure row (taking `fmtDate`) with its actions became components; the `showCreate` toggle stays on the page, which owns the button.
-- **`src/routes/admin/content/[page]/+page.svelte` 300 → 64**: the notices, the editor form with the field values and their re-sync on save or navigation (the state only the form touches), each field with its heading (taking `changed` and `rows`), and the reset form became components in `src/lib/components/admin/content/`.
-- **Put back**: none.
-- **Held**: functions over the limit 8, else blocks 5, explanatory comment lines 108, inline hex colours 216, orphan components 11, tangled conditions 3, literal comparisons 32; long member chains 93 → 87 and deeply indented lines 273 → 185 fell.
-- **Division signature**: source files 198 → 231 as five views became 33 components and one module; duplication 1.43% → 1.26% fell rather than rose, though the form-field styles each fields component carries (`label`, `input`) repeat the page's own, as the testimonial fields from round 1 already do.
-
-## The journey so far
-
-| Figure | v1 | v2 | v3 |
+| Ratcheted figure | Baseline | Now | Verdict |
 | --- | --- | --- | --- |
-| Code quality score | 71.6% | 81.2% | **83.5%** |
-| Worst file | 1,048 | 447 | **333** |
-| Average page length | 256 | 158 | **117** |
-| Duplication % | 1.27 | 1.36 † | **1.26** |
-| Else blocks | 10 | 6 | **5** |
-| Functions over the limit | 11 | 11 | **8** |
-| Files over the limit | 42 of 156 | 37 of 226 | **31** of 231 |
-
-v2 is the round-1 baseline; the v2 → v3 column starts from the code quality check's reading of 17 Dec 2026 (80.4%, 36 of 198 files), which re-measured the repository under kit 1.71.3.
+| code quality score | 83.5% | 83.5% | — |
+| fileLength.filesOverLimit | 31 | 31 | held |
+| fileLength.worstFileLines | 333 | 333 | held |
+| functionShape.functionsOverLimit | 8 | 8 | held |
+| functionShape.elseBlocks | 5 | 5 | held |
+| duplication.duplicatedPercentage | 1.26 | 1.26 | held |
+| comments.explanatoryCommentLines | 108 | 108 | held |
+| magicValues.inlineHexColours | 216 | 216 | held |
+| inventory.orphanComponents | 11 | 11 | held |
+| orphans.orphanFunctions | 0 | 0 | held |
+| prose.longMemberChainLines | 87 | 87 | held |
+| prose.deeplyIndentedLines | 185 | 185 | held |
+| functionNames.overlongFunctionNames | 0 | 0 | held |
+| accessorNames.gluedAccessorNames | 0 | 0 | held |
+| conditions.tangledConditionLines | 3 | 3 | held |
+| conditions.literalComparisonLines | 32 | 32 | held |
+| designPatterns.predictedFilesMissing | 0 | 0 | held |
+| siteDefinition.handRolledElements | None | None | — |
+| siteDefinition.boxedContentWidgets | None | None | — |
+| inputValidation.unvalidatedDoors | 0 | 0 | held |
+| inputValidation.looserLimits | 0 | 0 | held |
+| connectorCoverage.commandsWithoutConnector | None | None | — |
+| siteCoverage.commandsWithoutSite | None | None | — |
 
 ## Worst files by length
 
@@ -113,13 +128,10 @@ v2 is the round-1 baseline; the v2 → v3 column starts from the code quality ch
 | src/routes/admin/+layout.svelte | 216 |
 | src/routes/about/+page.svelte | 195 |
 | src/routes/admin/staff/[id]/+page.svelte | 195 |
+| src/lib/components/HeroSlideshow.svelte | 184 |
+| src/lib/components/Header.svelte | 169 |
+| src/lib/components/Footer.svelte | 165 |
+| src/lib/components/brochure/PageProjectDetail.svelte | 155 |
+| src/lib/components/Gallery.svelte | 145 |
 
-## Next round, named
-
-1. Break `src/routes/admin/badges/+page.svelte` (298 lines) into components.
-2. Break `src/routes/admin/slideshow/+page.svelte` (288 lines) into components.
-3. Break `src/routes/+page.svelte` (247 lines) into components.
-4. Break `src/routes/admin/rtw/+page.svelte` (247 lines) into components.
-5. Break `src/lib/components/admin/ImagePicker.svelte` (243 lines) into components.
-
-The worst file is now `src/lib/content/pages.ts` (333 lines), the page text definitions, which Pass 4 divides once the views are done.
+Full detail, including every offender list, is in `audit.json`.
