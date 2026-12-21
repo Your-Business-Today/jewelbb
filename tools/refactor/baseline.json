@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T01:50:39+00:00",
-  "kitVersion": "1.71.3",
+  "generatedAt": "2026-12-21T01:53:35+00:00",
+  "kitVersion": "1.73.9",
   "score": {
     "overall": 83.5,
     "groups": [
@@ -370,7 +370,7 @@
     },
     "inputValidation": {
       "schemaTables": 11,
-      "limitedColumns": 0,
+      "limitedColumns": 1,
       "writeDoors": 0,
       "unvalidatedDoors": 0,
       "looserLimits": 0
@@ -2812,7 +2812,7 @@
       "name": "inputValidation",
       "summary": {
         "schemaTables": 11,
-        "limitedColumns": 0,
+        "limitedColumns": 1,
         "writeDoors": 0,
         "unvalidatedDoors": 0,
         "looserLimits": 0
